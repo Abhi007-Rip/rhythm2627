@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RHYTHM 2026-27 | Official Rulebook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { 
+            --gold: #e1b343; 
+            --gold-light: #f9d976;
+            --gold-dark: #8a6f27;
+        }
+        
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Montserrat', sans-serif; 
+        }
+
+        body { 
+            background-color: #050505;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.95)), url('BG.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff; 
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            perspective: 1000px; /* Establishes 3D space for the page */
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--gold-dark);
+        }
+
+        .header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            /* 3D Extrusion Text Shadow */
+            text-shadow: 1px 1px 0px var(--gold-dark),
+                         2px 2px 0px var(--gold-dark),
+                         3px 3px 0px #5a4819,
+                         4px 4px 15px rgba(0,0,0,0.9);
+            transform: translateZ(20px);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #ccc;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .rule-card {
+            background: rgba(10, 15, 12, 0.85);
+            border: 1px solid rgba(225, 179, 67, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            /* Smooth transitions for the 3D reset and hover states */
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease-out;
+            transform-style: preserve-3d; /* Allows child elements to pop out in 3D */
+            transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);
+        }
+
+        .rule-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(225, 179, 67, 0.15);
+            z-index: 10; /* Brings hovered card to the front */
+        }
+
+        /* 3D Pop effect for the content inside the cards */
+        .rule-card h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 2px;
+            border-bottom: 1px dashed var(--gold-dark);
+            padding-bottom: 10px;
+            transform: translateZ(30px); /* Floats the title above the card */
+        }
+
+        .rule-card ul {
+            list-style: none;
+            transform: translateZ(20px); /* Floats the text slightly above the card */
+        }
+
+        .rule-card ul li {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: #ddd;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .rule-card ul li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--gold-dark);
+            font-size: 1rem;
+        }
+
+        .back-btn {
+            display: block;
+            width: fit-content;
+            margin: 50px auto 0;
+            padding: 15px 35px;
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            font-family: 'Cinzel', serif;
+            cursor: pointer;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: 0.4s;
+            letter-spacing: 2px;
+            border-radius: 4px;
+        }
+
+        .back-btn:hover {
+            background: var(--gold);
+            color: black;
+            box-shadow: 0 0 25px var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .cite { display: none; }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5rem; }
+            .rules-grid { grid-template-columns: 1fr; }
+            .rule-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Official Rulebook</h1>
+            <p>Rhythm 2026-27 Executive Events</p>
+        </div>
+
+        <div class="rules-grid">
+            
+            <!-- 1. Treasure Hunt -->
+            <div class="rule-card">
+                <h2>Treasure Hunt</h2>
+                <ul>
+                    <li>Participants can play individually or in teams (maximum 2 or 3 members).</li>
+                    <li>Every team will receive the same number of clues to find the final treasure.</li>
+                    <li>The clues will be in riddle, puzzle or images.</li>
+                    <li>Mobile phones, internet, or GPS are not allowed.</li>
+                    <li>Fair play is mandatory. Any form of cheating leads to disqualification.</li>
+                    <li>There will be no communication between other teams.</li>
+                    <li>Each clue must be solved within 3–5 minutes. Overall event duration: 1 hour.</li>
+                    <li>First team or individually who reaches the final treasure will wins.</li>
+                    <li>In case of a tie, the team with the least completion time wins.</li>
+                </ul>
+            </div>
+
+            <!-- 2. Quiz -->
+            <div class="rule-card">
+                <h2>Quiz</h2>
+                <ul>
+                    <li>Each team must consist of 2 participants.</li>
+                    <li>The competition consists of 3 rounds.</li>
+                    <li>Round 1 – MCQ Quiz (Written): Questions will cover General Knowledge, Current Affairs, Finance, Science, Mathematics and other general topics.</li>
+                    <li>Round 2 – Crossword Puzzle (Written): Crossword questions will be based on General Knowledge, Current Affairs, Finance, Science, Mathematics and related topics.</li>
+                    <li>Round 3 – Rapid Fire Buzzer Round: Conducted using an online buzzer platform (not a physical buzzer). Questions may include brand logos, personalities, slogans, simple mathematical calculations, and logical/confusing quick questions.</li>
+                    <li>Each round will have a fixed time limit.</li>
+                    <li>Participants must bring the necessary stationery items (Pen, Pencil, etc).</li>
+                    <li>Mobile phones are strictly prohibited unless participants are instructed by the Quiz Masters.</li>
+                    <li>Any form of malpractice or cheating will result in immediate disqualification.</li>
+                    <li>In case of a tie, a Sudden Showdown Tie-Breaker Round will be conducted.</li>
+                    <li>The decision of the Quiz Masters and Judges will be final and binding.</li>
+                    <li>Participants are expected to maintain discipline and sportsmanship throughout the event.</li>
+                </ul>
+            </div>
+
+            <!-- 3. Hair Do -->
+            <div class="rule-card">
+                <h2>Hair Do</h2>
+                <ul>
+                    <li>Participants may enter as individual (self-makeover or duo) (one as model, one as artist).</li>
+                    <li>Makeover includes face makeup, hair styling and overall look.</li>
+                    <li>Pre-work is not accepted.</li>
+                    <li>Only the participant may style the model hair; outside assistant is not allowed.</li>
+                    <li>No external help or guidance is permitted during the competition.</li>
+                    <li>The judges decision will be final.</li>
+                    <li>Time limit 45-60 minutes.</li>
+                </ul>
+            </div>
+
+            <!-- 4. Cook Without Fire -->
+            <div class="rule-card">
+                <h2>Cook Without Fire</h2>
+                <ul>
+                    <li>All participants must bring their own ingredients, utensils, and any other materials required for the competition.</li>
+                    <li>Each team shall consist of a maximum of two members.</li>
+                    <li>The use of mobile phones, books, printed materials, or any other reference sources during the competition is strictly prohibited.</li>
+                    <li>Pre-cooked, pre-boiled, or ready-to-use ingredients are not permitted.</li>
+                    <li>Participants are responsible for maintaining cleanliness and must leave their workstation neat and tidy after completing the dish.</li>
+                    <li>The dish presented should be original, creative, and unique. Repetition of common dishes is discouraged.</li>
+                    <li>The use of disposable paper gloves while handling and preparing food is mandatory.</li>
+                    <li>Participants are expected to maintain discipline and follow the instructions of the event coordinators throughout the competition.</li>
+                    <li>The decision of the judges will be final and binding.</li>
+                </ul>
+            </div>
+
+            <!-- 5. IPL Auction -->
+            <div class="rule-card">
+                <h2>IPL Auction</h2>
+                <ul>
+                    <li>Each team must consist of 3 to 5 members only.</li>
+                    <li>All teams will be given a virtual budget of 1cr to bid for all players.</li>
+                    <li>The player base price will be provided during the event.</li>
+                    <li>Team must form a balanced squad (with at least 2 batsman, 2 bowler, 1 all-rounder, 1 wicket keeper).</li>
+                    <li>Players must be selected only through bidding (Trading between teams is not allowed).</li>
+                    <li>Use of mobile phones or external help is strictly prohibited during the auction.</li>
+                    <li>All bidding must be done within the allotted time; no extra time will be given.</li>
+                    <li>Team must explain the logic behind their team selection to the judges if needed.</li>
+                </ul>
+            </div>
+
+            <!-- 6. Ramp Walk -->
+            <div class="rule-card">
+                <h2>Ramp Walk</h2>
+                <ul>
+                    <li>The performance must strictly follow the announced theme.</li>
+                    <li>Late arrivals may not be allowed to participate.</li>
+                    <li>Inappropriate or offensive costumes are not permitted.</li>
+                    <li>Each participant solo / team will have maximum 4 minutes on the ramp.</li>
+                    <li>Participants must submit their audio tracks at least 2 days before the event.</li>
+                    <li>Props are allowed only if they are safe and easy to handle.</li>
+                    <li>Costume must be modest,appropriate for a college event and presented in a neat and well groomed maner.</li>
+                    <li>The judges decision will be final.</li>
+                </ul>
+            </div>
+
+            <!-- 7. Mehandhi -->
+            <div class="rule-card">
+                <h2>Mehandhi</h2>
+                <ul>
+                    <li>Team size: 2 members only.</li>
+                    <li>Participants must bring their own mehandi cones.</li>
+                    <li>Theme: Freestyle.</li>
+                    <li>Pre-drawn designs, stencils, or tracing are not allowed.</li>
+                    <li>Time limit: 1 hour.</li>
+                    <li>Mobile phones are strictly prohibited during the competition.</li>
+                    <li>Report 10 minutes early to the venue.</li>
+                    <li>Judges' decision will be final.</li>
+                </ul>
+            </div>
+
+            <!-- 8. Connection -->
+            <div class="rule-card">
+                <h2>Connection</h2>
+                <ul>
+                    <li>Each team must have 2 to 4 members, with one designated team captain.</li>
+                    <li>Round 1: Eliminator | Round 2: Buzzer | Round 3: Rapid Fire.</li>
+                    <li>Only the team captain must submit or announce the team's final answer.</li>
+                    <li>No mobile phones, smartwatches, or internet access allowed.</li>
+                    <li>Teams must remain within their designated zone.</li>
+                    <li>Any form of malpractice will lead to immediate disqualification.</li>
+                    <li>Decision of the judges and organizers are final and binding.</li>
+                    <li>Points from each round carry forward to determine the overall winner.</li>
+                    <li>Bring the Materials Required(Pencil,Pen).</li>
+                </ul>
+            </div>
+
+            <!-- 9. Pencil Sketch -->
+            <div class="rule-card">
+                <h2>Pencil Sketch</h2>
+                <ul>
+                    <li>Individual participants only.No collaborations are permitted..</li>
+                    <li>The time limit for the competition is 1hour.</li>
+                    <li>Paper Specification:Only A3 or A4 sheets are allowed.</li>
+                    <li>Theme it the competition will be announced on the spot.</li>
+                    <li>Participants must bring their own drawing materials.</li>
+                    <li>No use of colours, its a sketching competition.</li>
+                    <li>Mobile phones,printed references,digital devices are not permitted.</li>
+                    <li>The judges decision will be final.</li>
+                </ul>
+            </div>
+
+            <!-- 10. Meme Creation -->
+            <div class="rule-card">
+                <h2>Meme Creation</h2>
+                <ul>
+                    <li>Participants must create the meme during competition time.</li>
+                    <li>Late submission will not acceptable.</li>
+                    <li>Participants are responsible for the proper functioning of their own laptop and gadgets.</li>
+                    <li>The decision of judge and organising committee will be the final and binding.</li>
+                    <li>This is an individual event.</li>
+                    <li>Theme will be given on the spot.</li>
+                    <li>The person can create only one or two memes.</li>
+                    <li>AI tools are not strictly allowed.</li>
+                   <li>A person can create only one meme.</li>
+                </ul>
+            </div>
+
+            <!-- 11. Reels Creation -->
+            <div class="rule-card">
+                <h2>Reels Creation</h2>
+                <ul>
+                    <li>Copying from existing reels/videos will lead to immediate disqualification.</li>
+                    <li>Reels can be created based on any theme of your choice and can be related to your college promotion / educational purposes.</li>
+                    <li>Reels must be submitted within 18th Aug 2026.</li>
+                    <li>Reels once submitted, it can't be edited again.</li>
+                    <li>Participants are expected to respect the decision of the judge.</li>
+                    <li>No ON-SPOT registration will be allowed.</li>
+                    <li>The reels must be submitted via G-Class Link will be provided.</li>
+                    <li>A team can have up to 8 Members.</li>
+                    <li>The reels must not contain any IN-APPROPRIATE CONTENT such entries will be disqualified.</li>
+                    <li>The maximum duration of the reels can be 45-60 Seconds.</li>
+                </ul>
+            </div>
+
+            <!-- 12. Headphone Party -->
+            <div class="rule-card">
+                <h2>Headphone Party</h2>
+                <ul>
+                    <li>Round 1 – MCQ Quiz (Written): Questions will cover General Knowledge.<li>
+                    <li>Round 2&3 – Headphone Party<li>
+                    <li>Each team must consist of exactly three members.</li>
+                    <li>The game will have a total of three rounds.</li>
+                    <li>Only lip movements are allowed during the lipreading game; no body gestures or actions are permitted.</li>
+                    <li>The use of mobile phones is strictly prohibited.</li>
+                    <li>Participants must bring their own stationery materials (pen and notebook).</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <a href="index.html" class="back-btn">Return to Main Site</a>
+    </div>
+
+    <!-- 3D Interactive Tilt Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const cards = document.querySelectorAll('.rule-card');
+            
+            cards.forEach(card => {
+                // Apply 3D tilt based on mouse position
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left; // x position within the element
+                    const y = e.clientY - rect.top;  // y position within the element
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    // Subtle rotation calculations (Max tilt: ~6 degrees to avoid irritation)
+                    const rotateX = ((y - centerY) / centerY) * -6; 
+                    const rotateY = ((x - centerX) / centerX) * 6;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+
+                // Reset card back to flat state when mouse leaves
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

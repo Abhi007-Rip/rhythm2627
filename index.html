@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RHYTHM 2026-27 | Official Event</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===============================
+           GLOBAL VARIABLES & RESET
+           =============================== */
+        :root { 
+            --gold: #e1b343; 
+            --gold-light: #f9d976;
+            --gold-dark: #8a6f27;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Montserrat', sans-serif; 
+        }
+
+        body { 
+            background-color: rgba(0, 0, 0, 0.5);
+            background-image: url('BG.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-blend-mode: darken;
+            color: white; 
+            overflow-x: hidden; 
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        /* ===============================
+           AVATAR LAYER (FIXED TO BACKGROUND)
+           =============================== */
+        .avatar-layer {
+            position: fixed; 
+            bottom: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; 
+            pointer-events: none; 
+            overflow: hidden; opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+        .avatar-layer.visible { opacity: 1; }
+
+        #background-avatar {
+            position: absolute; bottom: -20px; left: -50px;
+            height: 90vh; width: auto; max-width: 100%;
+            filter: drop-shadow(10px 10px 25px rgba(0,0,0,0.95));
+            transition: transform 0.2s ease-out;
+            will-change: transform;
+        }
+
+        /* ===============================
+           INITIAL SCREEN & BLUR OUT EFFECT
+           =============================== */
+        #initial-screen { 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            background: url('BG.jpeg') no-repeat center center fixed; 
+            background-size: cover; 
+            position: absolute; 
+            top: 0; left: 0; width: 100%;
+            z-index: 100; 
+            padding: 20px;
+        }
+
+        .blur-out-effect {
+            animation: blurFadeOut 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes blurFadeOut {
+            0% { filter: blur(0px); opacity: 1; transform: scale(1); }
+            100% { filter: blur(15px); opacity: 0; transform: scale(0.95); }
+        }
+
+        /* ===============================
+           FLYING SWORD TRANSITION SCREEN
+           =============================== */
+        #intro-screen { 
+            position: fixed; 
+            top: 0; left: 0; width: 100%; height: 100vh; 
+            background: transparent; 
+            z-index: 1000; display: none; justify-content: center; align-items: center; overflow: hidden;
+            pointer-events: none; 
+        }
+
+        .flying-sword {
+            position: absolute;
+            height: 80vh; max-height: 850px; width: auto;
+            left: 50%; transform: translate(-50%, -150vh);
+            filter: drop-shadow(0 0 25px var(--gold));
+            z-index: 1001; will-change: transform, opacity;
+        }
+
+        .flying-sword.animate {
+            animation: swordFlyTopToBottom 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes swordFlyTopToBottom {
+            0% { transform: translate(-50%, -150vh); opacity: 0; }
+            20% { opacity: 1; filter: drop-shadow(0 0 50px var(--gold-light)); }
+            85% { opacity: 1; }
+            100% { transform: translate(-50%, 150vh); opacity: 0; }
+        }
+
+        /* ===============================
+           MAIN CONTENT & REVEAL EFFECT
+           =============================== */
+        #main-content { 
+            display: none; 
+            min-height: 100vh; 
+            padding: 60px 20px; 
+            position: relative;
+            z-index: 10; 
+        }
+
+        #main-content.reveal {
+            display: block !important;
+            animation: contentReveal 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes contentReveal {
+            0% { opacity: 0; filter: blur(10px); transform: translateY(20px); }
+            100% { opacity: 1; filter: blur(0px); transform: translateY(0); }
+        }
+
+        /* ===============================
+           SCROLL INDICATOR
+           =============================== */
+        .scroll-indicator {
+            text-align: center;
+            margin: 10px auto 40px;
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 20;
+            position: relative;
+            text-shadow: 0 0 10px rgba(0,0,0,0.8);
+        }
+        .scroll-indicator span { display: block; margin-top: 5px; font-size: 1.2rem; }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* ===============================
+           ONE-TIME WELCOME POPUP
+           =============================== */
+        #welcome-popup {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(10, 15, 12, 0.95);
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 20px rgba(225, 179, 67, 0.3);
+            padding: 15px 30px;
+            border-radius: 8px;
+            color: white;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-align: center;
+            z-index: 2500;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            pointer-events: none;
+            backdrop-filter: blur(5px);
+            width: max-content;
+            max-width: 90%;
+        }
+        #welcome-popup.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* ===============================
+           TYPOGRAPHY
+           =============================== */
+        .title-container { display: flex; flex-direction: column; align-items: center; width: 100%; }
+
+        .rhythm-title { 
+            position: relative; font-size: 8rem; font-family: 'Cinzel', serif; font-weight: 700;
+            letter-spacing: 4px; text-transform: uppercase; text-align: center; line-height: 1.1; margin: 0; color: transparent; 
+        }
+        .rhythm-title::before {
+            content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; color: #b8860b;
+            text-shadow: 1px 1px 0px #8a6f27, 2px 2px 0px #6b551a, 3px 3px 0px #4d3d11, 4px 4px 0px #2e2409, 5px 5px 0px #1a1403, 6px 6px 15px rgba(0,0,0,0.9), 0 0 40px rgba(225, 179, 67, 0.6); 
+            z-index: 1;
+        }
+        .rhythm-title::after {
+            content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; z-index: 2;
+            background: linear-gradient(120deg, #a67c00 0%, #f9d976 35%, #ffffff 50%, #f9d976 65%, #a67c00 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 3.5s linear infinite;
+        }
+
+        .rhythm-subtitle {
+            position: relative; font-family: 'Cinzel', serif; font-size: 2rem; letter-spacing: 12px; margin-top: 15px; text-transform: uppercase; text-align: center; color: transparent;
+        }
+        .rhythm-subtitle::before {
+            content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; color: #aaa; text-shadow: 1px 1px 0px #555, 2px 2px 0px #222, 0 5px 15px rgba(225, 179, 67, 0.4); z-index: 1;
+        }
+        .rhythm-subtitle::after {
+            content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; z-index: 2; background: linear-gradient(120deg, #ccc 0%, #fff 50%, #ccc 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 4s linear infinite; 
+        }
+
+        @keyframes shine {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .rhythm-title.tilt-active::after,
+        .rhythm-subtitle.tilt-active::after {
+            animation: none !important; 
+            background-position: var(--shine-pos, 50%) 50% !important;
+            transition: background-position 0.15s ease-out; 
+        }
+
+        /* ===============================
+           QUOTE & COUNTDOWN
+           =============================== */
+        .event-quote {
+            font-family: 'Cinzel', serif; font-size: 1.25rem; color: var(--gold-light); margin-top: 25px; letter-spacing: 2px; text-align: center; font-style: italic; text-shadow: 0 0 10px rgba(225, 179, 67, 0.4);
+        }
+
+        .countdown-container { display: flex; gap: 15px; margin-top: 25px; margin-bottom: 40px; z-index: 10; }
+        .time-box { background: rgba(10, 15, 12, 0.85); border: 1px solid var(--gold); border-radius: 8px; padding: 12px 18px; min-width: 75px; text-align: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); }
+        .time-box span { display: block; font-family: 'Cinzel', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold-light); line-height: 1; }
+        .time-box label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1.5px; color: #ccc; margin-top: 5px; display: block; }
+
+        /* ===============================
+           BUTTONS
+           =============================== */
+        .btn-explore { 
+            margin-top: 40px; padding: 15px 35px; background: transparent; color: var(--gold); border: 2px solid var(--gold); font-family: 'Cinzel', serif; cursor: pointer; text-transform: uppercase; transition: 0.4s; letter-spacing: 2px; z-index: 20;
+        }
+        .btn-explore:hover { background: var(--gold); color: black; box-shadow: 0 0 25px var(--gold); transform: scale(1.05); }
+
+        /* ===============================
+           EVENTS GRID & CARDS (3D)
+           =============================== */
+        .vintage-frame-container {
+            position: relative; background-color: rgba(3, 28, 17, 0.7); backdrop-filter: blur(5px); border: 1px solid rgba(225, 179, 67, 0.3); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+        }
+        .vintage-frame-container::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 24px solid transparent; border-image-source: url('frame.webp'); border-image-slice: 120 140; border-image-repeat: repeat; pointer-events: none; z-index: 5;
+            transform: translateZ(20px); 
+        }
+
+        .events-grid { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 35px; max-width: 1200px; margin: 20px auto 40px; position: relative; z-index: 10; 
+            perspective: 1200px; 
+        }
+
+        .card { 
+            padding: 40px 20px; cursor: pointer; min-height: 200px; 
+            transform-style: preserve-3d; 
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease; 
+            will-change: transform, box-shadow;
+            --mouseX: 50%; --mouseY: 50%;
+        }
+
+        .card::after {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at var(--mouseX) var(--mouseY), rgba(249, 217, 118, 0.25) 0%, transparent 60%);
+            opacity: 0; transition: opacity 0.4s ease; pointer-events: none; z-index: 1;
+        }
+
+        @media (hover: hover) and (pointer: fine) { .card:hover::after { opacity: 1; } }
+
+        .card h3 { 
+            color: var(--gold-light); font-family: 'Cinzel', serif; font-size: 1.4rem; letter-spacing: 1px; text-shadow: 2px 2px 5px rgba(0,0,0,0.9); z-index: 10; position: relative; text-align: center; 
+            transform: translateZ(60px); pointer-events: none;
+        }
+        .card p { 
+            font-size: 0.85rem; color: #fff; margin-top: 10px; text-shadow: 1px 1px 3px rgba(0,0,0,0.9); z-index: 10; position: relative; text-align: center;
+            transform: translateZ(35px); pointer-events: none;
+        }
+
+        /* ===============================
+           MODAL & FORMS
+           =============================== */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); overflow-y: auto; perspective: 1000px; }
+        .modal-wrapper { margin: 5vh auto; width: 90%; max-width: 500px; background-size: cover; background-position: center; }
+
+        .unroll-animation {
+            animation: scrollUnroll 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            transform-origin: top center;
+        }
+
+        @keyframes scrollUnroll {
+            0% { clip-path: inset(0 0 100% 0); transform: rotateX(25deg) translateY(-30px); opacity: 0; }
+            100% { clip-path: inset(0 0 0 0); transform: rotateX(0deg) translateY(0); opacity: 1; }
+        }
+
+        .modal-content { padding: 40px 30px; width: 100%; text-align: center; z-index: 10; position: relative; }
+        .modal-content form { width: 100%; margin-top: 15px; position: relative; z-index: 5; }
+        input { width: 100%; padding: 12px; margin: 8px 0; background: rgba(0, 0, 0, 0.8); border: 1px solid var(--gold); color: white; border-radius: 4px; font-size: 0.9rem; }
+        input:focus { border-color: var(--gold-light); outline: none; }
+
+        .close-btn { 
+            background: none; border: none; color: #ccc; cursor: pointer; margin-top: 15px; padding: 15px 30px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; position: relative; z-index: 999; transform: translateZ(30px); transition: 0.3s;
+        }
+        .close-btn:hover { color: var(--gold-light); transform: translateZ(30px) scale(1.05); }
+
+        /* ===============================
+           MEDIA QUERIES (MOBILE FRIENDLY)
+           =============================== */
+        @media (max-width: 1024px) {
+            .rhythm-title { font-size: 6rem; }
+            .rhythm-subtitle { font-size: 1.5rem; letter-spacing: 8px; }
+            #background-avatar { height: 75vh; left: -30px; }
+            .events-grid { gap: 20px; padding: 0 10px; }
+        }
+
+        @media (max-width: 768px) {
+            .rhythm-title { font-size: 3.5rem; letter-spacing: 2px; }
+            .rhythm-subtitle { font-size: 1.1rem; letter-spacing: 4px; margin-top: 10px; }
+            .event-quote { font-size: 1rem; margin-top: 15px; padding: 0 10px; }
+            .countdown-container { gap: 8px; margin-top: 20px; }
+            .time-box { padding: 8px 12px; min-width: 60px; }
+            .time-box span { font-size: 1.4rem; }
+            #background-avatar { height: 60vh; left: -10px; opacity: 0.4; }
+            #main-content { padding: 40px 15px; }
+            .events-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+            .modal-wrapper { margin: 10vh auto; }
+            .modal-content { padding: 30px 20px; }
+            input { padding: 10px; font-size: 0.85rem; }
+            h2.rhythm-title { font-size: 2.2rem !important; }
+            .flying-sword { height: 60vh; }
+            .card { min-height: 160px; padding: 30px 15px; opacity: 0; transform: translateY(30px) scale(0.95); transition: opacity 0.6s ease-out, transform 0.6s ease-out; will-change: opacity, transform; }
+            .card.scroll-visible { opacity: 1; transform: translateY(0) scale(1); }
+            .card h3 { font-size: 1.2rem; }
+            #welcome-popup { font-size: 0.85rem; padding: 12px 20px; bottom: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .rhythm-title { font-size: 2.8rem; }
+            .events-grid { grid-template-columns: 1fr; }
+            .scroll-indicator { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AVATAR LAYER -->
+    <div id="avatarLayer" class="avatar-layer">
+        <img id="background-avatar" src="Avatar.jpg" alt="Event Avatar">
+    </div>
+
+    <!-- INITIAL HERO SCREEN -->
+    <div id="initial-screen">
+        <div class="title-container">
+            <h1 class="rhythm-title" data-text="RHYTHM">RHYTHM</h1>
+            <div class="rhythm-subtitle" data-text="2026-27">2026-27</div>
+        </div>
+        <p class="event-quote">"Great Moments Begin with One Click."</p>
+
+        <!-- Live Countdown Timer -->
+        <div id="countdown" class="countdown-container">
+            <div class="time-box"><span id="days">00</span><label>Days</label></div>
+            <div class="time-box"><span id="hours">00</span><label>Hours</label></div>
+            <div class="time-box"><span id="minutes">00</span><label>Mins</label></div>
+            <div class="time-box"><span id="seconds">00</span><label>Secs</label></div>
+        </div>
+
+        <button class="btn-explore" onclick="startExperience()">Explore Events</button>
+    </div>
+
+    <!-- FLYING SWORD TRANSITION SCREEN (TRANSPARENT) -->
+    <div id="intro-screen">
+        <img src="Sword-removebg-preview (1).png" class="flying-sword" alt="Sword Transition">
+    </div>
+
+    <!-- MAIN EVENT CONTENT (2ND INTERFACE) -->
+    <div id="main-content">
+        <h2 class="rhythm-title" data-text="EXECUTIVE EVENTS" style="font-size: 3rem; margin-bottom: 5px; z-index: 10; position: relative;">EXECUTIVE EVENTS</h2>
+        
+        <!-- SCROLL DOWN INDICATOR -->
+        <div class="scroll-indicator" onclick="document.getElementById('grid').scrollIntoView({behavior: 'smooth'})">
+            Scroll Down For Rule Book 
+            <span>▼</span>
+        </div>
+        
+        <div class="events-grid" id="grid"></div>
+
+        <!-- RULE BOOK BUTTON -->
+        <div style="text-align: center; margin-top: 40px; margin-bottom: 40px; position: relative; z-index: 10;">
+            <button class="btn-explore" onclick="window.location.href='Rulebook.html'" style="display: inline-block;">
+                Rule Book 
+            </button>
+        </div>
+    </div>
+    
+    <!-- REGISTRATION MODAL -->
+    <div id="regModal" class="modal">
+        <div id="modalWrapper" class="modal-wrapper vintage-frame-container">
+            <div class="modal-content">
+                <h2 id="modalTitle" style="color: var(--gold-light); font-family: 'Cinzel', serif; font-size: 1.8rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.9); position: relative; z-index: 5;">Register</h2>
+                
+                <form id="regForm">
+                    <input type="hidden" name="event" id="hiddenEventField" value="">
+                    <input type="text" name="fullName" placeholder="Full Name" required>
+                    <input type="text" name="year" placeholder="Year (I, II, III, IV)" required>
+                    <input type="text" name="department" placeholder="Department" required>
+                    <input type="text" name="college" placeholder="College Name" required>
+                    <input type="tel" name="contact" placeholder="Contact Number" required>
+                    <input type="text" name="teamMembers" placeholder="Team Member Names (If applicable)">
+                    <button type="submit" class="btn-explore" style="width: 100%; margin-top: 20px;">Confirm Spot</button>
+                </form>
+                <button type="button" onclick="closeModal()" class="close-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Audio Element -->
+    <audio id="successAudio" src="success.mp3" preload="auto"></audio>
+
+    <!-- Party Popper / Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- JavaScript Logic -->
+    <script>
+        /* ==========================================================================
+           1. COUNTDOWN TIMER LOGIC
+           ========================================================================== */
+        function updateCountdown() {
+            const targetDate = new Date("August 20, 2026 00:00:00").getTime();
+            const now = new Date().getTime();
+            const timeDifference = targetDate - now;
+
+            if (timeDifference > 0) {
+                const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+                
+                document.getElementById("days").innerText = String(days).padStart(2, '0');
+                document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+                document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+                document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+            } else {
+                document.getElementById("countdown").innerHTML = 
+                    "<p style='color: var(--gold-light); font-family: Cinzel, serif;'>The Event Has Started!</p>";
+            }
+        }
+        setInterval(updateCountdown, 1000); 
+        updateCountdown();
+
+        /* ==========================================================================
+           2. GLOBAL CONFIGURATION & DATA (UPDATED WITH YOUR NEW WEB APP URL)
+           ========================================================================== */
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwp_rZPgiG4aCUbqUKNb3rtNNhjabmC2uMv4LCjJU2jCavCwM_KB4XwokeE7uwn2b7hIg/exec";
+        
+        const events = [
+            "TREASURE HUNT", "QUIZ", "HAIR DO", "COOK WITHOUT FIRE", 
+            "IPL AUCTION", "RAMP WALK", "MEHANDHI", "CONNECTION", 
+            "PENCIL SKETCH", "MEME CREATION", "REEL CREATION", "HEADPHONE PARTY"
+        ];
+
+        /* ==========================================================================
+           3. SCREEN TRANSITION & EXPERIENCE INITIALIZATION
+           ========================================================================== */
+        function startExperience() {
+            const initialScreen = document.getElementById("initial-screen");
+            const introScreen = document.getElementById("intro-screen");
+            const flyingSword = document.querySelector(".flying-sword");
+            const mainContent = document.getElementById("main-content");
+
+            initialScreen.classList.add("blur-out-effect");
+            introScreen.style.display = "block";
+            
+            flyingSword.classList.remove("animate");
+            void flyingSword.offsetWidth; 
+            flyingSword.classList.add("animate");
+
+            const grid = document.getElementById("grid");
+            grid.innerHTML = "";
+            events.forEach(event => {
+                grid.innerHTML += `
+                    <div class="card vintage-frame-container"
+                    style="background: linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.85)), url('${event}.jpg'); background-size:cover; background-position:center;"
+                    onclick="openModal('${event}')">
+                        <h3>${event}</h3>
+                        <p>Click to open registration form</p>
+                    </div>
+                `;
+            });
+
+            setTimeout(() => {
+                initialScreen.style.display = "none";
+                mainContent.classList.add("reveal");
+                
+                setTimeout(() => {
+                    document.getElementById("avatarLayer").classList.add("visible");
+                    initDeviceSpecific3D(); 
+                    initScrollAnimations();
+                    triggerWelcomePopup();
+                }, 200);
+            }, 600); 
+
+            setTimeout(() => {
+                introScreen.style.display = "none";
+            }, 1250);
+        }
+
+        /* ==========================================================================
+           4. INTERACTION & SYSTEM POPUPS
+           ========================================================================== */
+        function triggerWelcomePopup() {
+            if (!sessionStorage.getItem('rhythmWelcomeShown')) {
+                const popup = document.getElementById('welcome-popup');
+                popup.classList.add('show');
+                setTimeout(() => { popup.classList.remove('show'); }, 4000);
+                sessionStorage.setItem('rhythmWelcomeShown', 'true');
+            }
+        }
+
+        function initDeviceSpecific3D() {
+            const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            let currentOS = 'Desktop';
+            if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) currentOS = 'iOS';
+            else if (/android/i.test(userAgent)) currentOS = 'Android';
+
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                if (currentOS === 'iOS') {
+                    card.addEventListener('touchstart', () => { 
+                        card.style.transform = `perspective(1000px) translateZ(-30px) rotateX(-8deg) scale(0.95)`; 
+                        card.style.boxShadow = `0 5px 15px rgba(0,0,0,0.8)`; 
+                    }, {passive: true});
+                    card.addEventListener('touchend', () => { 
+                        card.style.transform = `perspective(1000px) translateZ(0px) rotateX(0deg) scale(1)`; 
+                        card.style.boxShadow = `none`; 
+                    });
+                } else if (currentOS === 'Android') {
+                    card.addEventListener('touchstart', () => { 
+                        card.style.transform = `perspective(1000px) translateZ(60px) translateY(-10px) rotateX(5deg) scale(1.05)`; 
+                        card.style.boxShadow = `0 30px 50px rgba(225, 179, 67, 0.4)`; 
+                    }, {passive: true});
+                    card.addEventListener('touchend', () => { 
+                        card.style.transform = `perspective(1000px) translateZ(0px) translateY(0px) rotateX(0deg) scale(1)`; 
+                        card.style.boxShadow = `none`; 
+                    });
+                } else {
+                    card.addEventListener('mousemove', e => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left; 
+                        const y = e.clientY - rect.top;
+                        const centerX = rect.width / 2; 
+                        const centerY = rect.height / 2;
+                        const rotateX = ((y - centerY) / centerY) * -18; 
+                        const rotateY = ((x - centerX) / centerX) * 18;
+                        
+                        card.style.setProperty('--mouseX', `${x}px`); 
+                        card.style.setProperty('--mouseY', `${y}px`);
+                        
+                        const shadowX = (centerX - x) / 8; 
+                        const shadowY = (centerY - y) / 8;
+                        
+                        card.style.transition = 'none'; 
+                        card.style.boxShadow = `${shadowX}px ${shadowY}px 40px rgba(225, 179, 67, 0.45)`;
+                        card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.06, 1.06, 1.06)`;
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        card.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease';
+                        card.style.transform = `perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`; 
+                        card.style.boxShadow = `none`;
+                    });
+                }
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if(currentOS !== 'Desktop') return;
+                const avatar = document.getElementById('background-avatar');
+                if(avatar && document.getElementById('avatarLayer').classList.contains('visible')) {
+                    const x = (window.innerWidth / 2 - e.pageX) / 50; 
+                    const y = (window.innerHeight / 2 - e.pageY) / 50;
+                    avatar.style.transform = `translate(${x}px, ${y}px) scale(1.03)`;
+                }
+            });
+        }
+
+        function initScrollAnimations() {
+            const cards = document.querySelectorAll('.card');
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) { 
+                        entry.target.classList.add('scroll-visible'); 
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+            cards.forEach(card => { observer.observe(card); });
+        }
+
+        if (window.DeviceOrientationEvent) {
+            window.addEventListener('deviceorientation', (event) => {
+                if (event.gamma !== null) {
+                    const titleElement = document.querySelector('.rhythm-title');
+                    const subtitleElement = document.querySelector('.rhythm-subtitle');
+                    if (titleElement && subtitleElement) {
+                        titleElement.classList.add('tilt-active'); 
+                        subtitleElement.classList.add('tilt-active');
+                        let tiltAngle = event.gamma;
+                        if (tiltAngle < -45) tiltAngle = -45; 
+                        if (tiltAngle > 45) tiltAngle = 45;
+                        const dynamicShinePosition = ((tiltAngle + 45) / 90) * 200;
+                        titleElement.style.setProperty('--shine-pos', `${dynamicShinePosition}%`);
+                        subtitleElement.style.setProperty('--shine-pos', `${dynamicShinePosition}%`);
+                    }
+                }
+            }, true);
+        }
+
+        /* ==========================================================================
+           5. MODAL MANAGEMENT (OPEN / CLOSE / WINDOW LTR)
+           ========================================================================== */
+        function openModal(eventName){
+            document.getElementById("modalTitle").innerText = eventName;
+            document.getElementById("hiddenEventField").value = eventName;
+            
+            const teamInput = document.querySelector('input[name="teamMembers"]');
+            if (eventName === "PENCIL SKETCH" || eventName === "MEME CREATION") { 
+                teamInput.style.display = "none"; 
+                teamInput.value = ""; 
+            } else { 
+                teamInput.style.display = "block"; 
+            }
+            
+            const wrapper = document.getElementById("modalWrapper");
+            wrapper.style.backgroundImage = `linear-gradient(rgba(10,10,10,.7),rgba(0,0,0,.95)),url('${eventName}.jpg')`;
+            wrapper.classList.remove("unroll-animation"); 
+            void wrapper.offsetWidth; 
+            wrapper.classList.add("unroll-animation");
+            
+            document.getElementById("regModal").style.display = "block";
+        }
+
+        function closeModal(){ 
+            document.getElementById("regModal").style.display = "none"; 
+        }
+        
+        window.onclick = function(e){ 
+            if(e.target == document.getElementById("regModal")) closeModal(); 
+        }
+        document.addEventListener("keydown", function(e){ 
+            if(e.key === "Escape"){ closeModal(); } 
+        });
+
+        /* ==========================================================================
+           6. VISUAL SUCCESS EFFECT (CONFETTI SYSTEM)
+           ========================================================================== */
+        function triggerPartyPoppers() {
+            if (typeof confetti !== "function") return;
+            var count = 200; 
+            var defaults = { origin: { y: 0.7 } };
+            function fire(particleRatio, opts) { 
+                confetti(Object.assign({}, defaults, opts, { particleCount: Math.floor(count * particleRatio) })); 
+            }
+            fire(0.25, { spread: 26, startVelocity: 55 }); 
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 }); 
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        }
+
+        /* ==========================================================================
+           7. ASYNCHRONOUS FORM SUBMISSION HANDLER
+           ========================================================================== */
+        const form = document.getElementById("regForm");
+        let submitting = false;
+        
+        form.addEventListener("submit", function(e){
+            e.preventDefault(); 
+            if (submitting) return; 
+            submitting = true;
+            
+            const submitBtn = form.querySelector("button[type='submit']");
+            const originalBtnText = submitBtn.innerText;
+            const successAudio = document.getElementById("successAudio");
+            
+            submitBtn.innerText = "⏳ Saving..."; 
+            submitBtn.disabled = true; 
+            submitBtn.style.cursor = "not-allowed"; 
+            submitBtn.style.opacity = "0.7";
+            
+            const formData = new FormData(form); 
+            
+            fetch(GOOGLE_SCRIPT_URL, { method: "POST", body: formData, mode: "no-cors" })
+            .then(() => {
+                closeModal(); 
+                triggerPartyPoppers(); 
+                
+                if(successAudio) {
+                    successAudio.currentTime = 0;
+                    successAudio.play().catch(err => console.log("Audio playback blocked/prevented by browser:", err));
+                }
+                
+                setTimeout(() => { 
+                    alert("🎉 REGISTRATION IS SUCCESSFUL!"); 
+                    form.reset(); 
+                }, 300);
+            })
+            .catch(error => { 
+                console.error("Submission error path caught:", error); 
+                alert("❌ Network Error. Please try registering again."); 
+            })
+            .finally(() => { 
+                submitBtn.innerText = originalBtnText; 
+                submitBtn.disabled = false; 
+                submitBtn.style.cursor = "pointer"; 
+                submitBtn.style.opacity = "1"; 
+                submitting = false; 
+            });
+        });
+
+        window.addEventListener("load", () => { 
+            events.forEach(event => { 
+                const img = new Image(); 
+                img.src = `${event}.jpg`; 
+            }); 
+        });
+    </script>
+</body>
+</html>

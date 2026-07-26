@@ -1,0 +1,348 @@
+/* ===============================
+   GLOBAL VARIABLES & RESET
+   =============================== */
+:root { 
+    --gold: #e1b343; 
+    --gold-light: #f9d976;
+    --gold-dark: #8a6f27;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Montserrat', sans-serif; 
+}
+
+body { 
+    background-color: rgba(0, 0, 0, 0.5);
+    background-image: url('BG.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-blend-mode: darken;
+    color: white; 
+    overflow-x: hidden; 
+    -webkit-tap-highlight-color: transparent; 
+}
+
+/* ===============================
+   AVATAR LAYER (FIXED TO BACKGROUND)
+   =============================== */
+.avatar-layer {
+    position: fixed; 
+    bottom: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0; 
+    pointer-events: none; 
+    overflow: hidden; opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+.avatar-layer.visible { opacity: 1; }
+
+#background-avatar {
+    position: absolute; bottom: -20px; left: -50px;
+    height: 90vh; width: auto; max-width: 100%;
+    filter: drop-shadow(10px 10px 25px rgba(0,0,0,0.95));
+    transition: transform 0.2s ease-out;
+    will-change: transform;
+}
+
+/* ===============================
+   INITIAL SCREEN & BLUR OUT EFFECT
+   =============================== */
+#initial-screen { 
+    min-height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    background: url('BG.jpeg') no-repeat center center fixed; 
+    background-size: cover; 
+    position: absolute; 
+    top: 0; left: 0; width: 100%;
+    z-index: 100; 
+    padding: 20px;
+}
+
+.blur-out-effect {
+    animation: blurFadeOut 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    pointer-events: none;
+}
+
+@keyframes blurFadeOut {
+    0% { filter: blur(0px); opacity: 1; transform: scale(1); }
+    100% { filter: blur(15px); opacity: 0; transform: scale(0.95); }
+}
+
+/* ===============================
+   FLYING SWORD TRANSITION SCREEN
+   =============================== */
+#intro-screen { 
+    position: fixed; 
+    top: 0; left: 0; width: 100%; height: 100vh; 
+    background: transparent; 
+    z-index: 1000; display: none; justify-content: center; align-items: center; overflow: hidden;
+    pointer-events: none; 
+}
+
+.flying-sword {
+    position: absolute;
+    height: 80vh; max-height: 850px; width: auto;
+    left: 50%; transform: translate(-50%, -150vh);
+    filter: drop-shadow(0 0 25px var(--gold));
+    z-index: 1001; will-change: transform, opacity;
+}
+
+.flying-sword.animate {
+    animation: swordFlyTopToBottom 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes swordFlyTopToBottom {
+    0% { transform: translate(-50%, -150vh); opacity: 0; }
+    20% { opacity: 1; filter: drop-shadow(0 0 50px var(--gold-light)); }
+    85% { opacity: 1; }
+    100% { transform: translate(-50%, 150vh); opacity: 0; }
+}
+
+/* ===============================
+   MAIN CONTENT & REVEAL EFFECT
+   =============================== */
+#main-content { 
+    display: none; 
+    min-height: 100vh; 
+    padding: 60px 20px; 
+    position: relative;
+    z-index: 10; 
+}
+
+#main-content.reveal {
+    display: block !important;
+    animation: contentReveal 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes contentReveal {
+    0% { opacity: 0; filter: blur(10px); transform: translateY(20px); }
+    100% { opacity: 1; filter: blur(0px); transform: translateY(0); }
+}
+
+/* ===============================
+   SCROLL INDICATOR
+   =============================== */
+.scroll-indicator {
+    text-align: center;
+    margin: 10px auto 40px;
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+    cursor: pointer;
+    z-index: 20;
+    position: relative;
+    text-shadow: 0 0 10px rgba(0,0,0,0.8);
+}
+.scroll-indicator span { display: block; margin-top: 5px; font-size: 1.2rem; }
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* ===============================
+   ONE-TIME WELCOME POPUP
+   =============================== */
+#welcome-popup {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: rgba(10, 15, 12, 0.95);
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 20px rgba(225, 179, 67, 0.3);
+    padding: 15px 30px;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-align: center;
+    z-index: 2500;
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    pointer-events: none;
+    backdrop-filter: blur(5px);
+    width: max-content;
+    max-width: 90%;
+}
+#welcome-popup.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* ===============================
+   TYPOGRAPHY
+   =============================== */
+.title-container { display: flex; flex-direction: column; align-items: center; width: 100%; }
+
+.rhythm-title { 
+    position: relative; font-size: 8rem; font-family: 'Cinzel', serif; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase; text-align: center; line-height: 1.1; margin: 0; color: transparent; 
+}
+.rhythm-title::before {
+    content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; color: #b8860b;
+    text-shadow: 1px 1px 0px #8a6f27, 2px 2px 0px #6b551a, 3px 3px 0px #4d3d11, 4px 4px 0px #2e2409, 5px 5px 0px #1a1403, 6px 6px 15px rgba(0,0,0,0.9), 0 0 40px rgba(225, 179, 67, 0.6); 
+    z-index: 1;
+}
+.rhythm-title::after {
+    content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; z-index: 2;
+    background: linear-gradient(120deg, #a67c00 0%, #f9d976 35%, #ffffff 50%, #f9d976 65%, #a67c00 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 3.5s linear infinite;
+}
+
+.rhythm-subtitle {
+    position: relative; font-family: 'Cinzel', serif; font-size: 2rem; letter-spacing: 12px; margin-top: 15px; text-transform: uppercase; text-align: center; color: transparent;
+}
+.rhythm-subtitle::before {
+    content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; color: #aaa; text-shadow: 1px 1px 0px #555, 2px 2px 0px #222, 0 5px 15px rgba(225, 179, 67, 0.4); z-index: 1;
+}
+.rhythm-subtitle::after {
+    content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; z-index: 2; background: linear-gradient(120deg, #ccc 0%, #fff 50%, #ccc 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 4s linear infinite; 
+}
+
+@keyframes shine {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+.rhythm-title.tilt-active::after,
+.rhythm-subtitle.tilt-active::after {
+    animation: none !important; 
+    background-position: var(--shine-pos, 50%) 50% !important;
+    transition: background-position 0.15s ease-out; 
+}
+
+/* ===============================
+   QUOTE & COUNTDOWN
+   =============================== */
+.event-quote {
+    font-family: 'Cinzel', serif; font-size: 1.25rem; color: var(--gold-light); margin-top: 25px; letter-spacing: 2px; text-align: center; font-style: italic; text-shadow: 0 0 10px rgba(225, 179, 67, 0.4);
+}
+
+.countdown-container { display: flex; gap: 15px; margin-top: 25px; margin-bottom: 40px; z-index: 10; }
+.time-box { background: rgba(10, 15, 12, 0.85); border: 1px solid var(--gold); border-radius: 8px; padding: 12px 18px; min-width: 75px; text-align: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); }
+.time-box span { display: block; font-family: 'Cinzel', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold-light); line-height: 1; }
+.time-box label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1.5px; color: #ccc; margin-top: 5px; display: block; }
+
+/* ===============================
+   BUTTONS
+   =============================== */
+.btn-explore { 
+    margin-top: 40px; padding: 15px 35px; background: transparent; color: var(--gold); border: 2px solid var(--gold); font-family: 'Cinzel', serif; cursor: pointer; text-transform: uppercase; transition: 0.4s; letter-spacing: 2px; z-index: 20;
+}
+.btn-explore:hover { background: var(--gold); color: black; box-shadow: 0 0 25px var(--gold); transform: scale(1.05); }
+
+/* ===============================
+   EVENTS GRID & CARDS (3D)
+   =============================== */
+.vintage-frame-container {
+    position: relative; background-color: rgba(3, 28, 17, 0.7); backdrop-filter: blur(5px); border: 1px solid rgba(225, 179, 67, 0.3); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+}
+.vintage-frame-container::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 24px solid transparent; border-image-source: url('frame.webp'); border-image-slice: 120 140; border-image-repeat: repeat; pointer-events: none; z-index: 5;
+    transform: translateZ(20px); 
+}
+
+.events-grid { 
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 35px; max-width: 1200px; margin: 20px auto 40px; position: relative; z-index: 10; 
+    perspective: 1200px; 
+}
+
+.card { 
+    padding: 40px 20px; cursor: pointer; min-height: 200px; 
+    transform-style: preserve-3d; 
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease; 
+    will-change: transform, box-shadow;
+    --mouseX: 50%; --mouseY: 50%;
+}
+
+.card::after {
+    content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at var(--mouseX) var(--mouseY), rgba(249, 217, 118, 0.25) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s ease; pointer-events: none; z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) { .card:hover::after { opacity: 1; } }
+
+.card h3 { 
+    color: var(--gold-light); font-family: 'Cinzel', serif; font-size: 1.4rem; letter-spacing: 1px; text-shadow: 2px 2px 5px rgba(0,0,0,0.9); z-index: 10; position: relative; text-align: center; 
+    transform: translateZ(60px); pointer-events: none;
+}
+.card p { 
+    font-size: 0.85rem; color: #fff; margin-top: 10px; text-shadow: 1px 1px 3px rgba(0,0,0,0.9); z-index: 10; position: relative; text-align: center;
+    transform: translateZ(35px); pointer-events: none;
+}
+
+/* ===============================
+   MODAL & FORMS
+   =============================== */
+.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); overflow-y: auto; perspective: 1000px; }
+.modal-wrapper { margin: 5vh auto; width: 90%; max-width: 500px; background-size: cover; background-position: center; }
+
+.unroll-animation {
+    animation: scrollUnroll 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    transform-origin: top center;
+}
+
+@keyframes scrollUnroll {
+    0% { clip-path: inset(0 0 100% 0); transform: rotateX(25deg) translateY(-30px); opacity: 0; }
+    100% { clip-path: inset(0 0 0 0); transform: rotateX(0deg) translateY(0); opacity: 1; }
+}
+
+.modal-content { padding: 40px 30px; width: 100%; text-align: center; z-index: 10; position: relative; }
+.modal-content form { width: 100%; margin-top: 15px; position: relative; z-index: 5; }
+input { width: 100%; padding: 12px; margin: 8px 0; background: rgba(0, 0, 0, 0.8); border: 1px solid var(--gold); color: white; border-radius: 4px; font-size: 0.9rem; }
+input:focus { border-color: var(--gold-light); outline: none; }
+
+.close-btn { 
+    background: none; border: none; color: #ccc; cursor: pointer; margin-top: 15px; padding: 15px 30px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; position: relative; z-index: 999; transform: translateZ(30px); transition: 0.3s;
+}
+.close-btn:hover { color: var(--gold-light); transform: translateZ(30px) scale(1.05); }
+
+/* ===============================
+   MEDIA QUERIES (MOBILE FRIENDLY)
+   =============================== */
+@media (max-width: 1024px) {
+    .rhythm-title { font-size: 6rem; }
+    .rhythm-subtitle { font-size: 1.5rem; letter-spacing: 8px; }
+    #background-avatar { height: 75vh; left: -30px; }
+    .events-grid { gap: 20px; padding: 0 10px; }
+}
+
+@media (max-width: 768px) {
+    .rhythm-title { font-size: 3.5rem; letter-spacing: 2px; }
+    .rhythm-subtitle { font-size: 1.1rem; letter-spacing: 4px; margin-top: 10px; }
+    .event-quote { font-size: 1rem; margin-top: 15px; padding: 0 10px; }
+    .countdown-container { gap: 8px; margin-top: 20px; }
+    .time-box { padding: 8px 12px; min-width: 60px; }
+    .time-box span { font-size: 1.4rem; }
+    #background-avatar { height: 60vh; left: -10px; opacity: 0.4; }
+    #main-content { padding: 40px 15px; }
+    .events-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .modal-wrapper { margin: 10vh auto; }
+    .modal-content { padding: 30px 20px; }
+    input { padding: 10px; font-size: 0.85rem; }
+    h2.rhythm-title { font-size: 2.2rem !important; }
+    .flying-sword { height: 60vh; }
+    .card { min-height: 160px; padding: 30px 15px; opacity: 0; transform: translateY(30px) scale(0.95); transition: opacity 0.6s ease-out, transform 0.6s ease-out; will-change: opacity, transform; }
+    .card.scroll-visible { opacity: 1; transform: translateY(0) scale(1); }
+    .card h3 { font-size: 1.2rem; }
+    #welcome-popup { font-size: 0.85rem; padding: 12px 20px; bottom: 20px; }
+}
+
+@media (max-width: 480px) {
+    .rhythm-title { font-size: 2.8rem; }
+    .events-grid { grid-template-columns: 1fr; }
+    .scroll-indicator { font-size: 0.8rem; }
+}
